@@ -168,6 +168,14 @@ export const magazine = defineType({
       ],
       validation: (R) => R.min(1),
     }),
+    defineField({
+      name: "note",
+      title: "Note (글 끝 안내)",
+      type: "text",
+      group: "basic",
+      description: "의견 고지·사진 출처 등 · 본문 끝에 작고 흐린 글씨로 노출 · 선택",
+      rows: 4,
+    }),
   ],
   orderings: [
     {

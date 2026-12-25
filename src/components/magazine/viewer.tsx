@@ -13,6 +13,7 @@ type Props = {
   seriesLabel: string;
   publishedAt?: string;
   scenes: Scene[];
+  note?: string | null;
   backLabel: string;
 };
 
@@ -24,7 +25,7 @@ function formatDate(iso?: string) {
   return `${month}. ${year}`;
 }
 
-export function MagazineViewer({ seriesLabel, publishedAt, scenes, backLabel }: Props) {
+export function MagazineViewer({ seriesLabel, publishedAt, scenes, note, backLabel }: Props) {
   const [hero, ...rest] = scenes;
   const dateLabel = formatDate(publishedAt);
 
@@ -96,6 +97,12 @@ export function MagazineViewer({ seriesLabel, publishedAt, scenes, backLabel }: 
           <SceneImage image={scene.image} />
         </section>
       ))}
+
+      {note && (
+        <p className="mt-16 text-[12px] leading-[1.8] text-softer/75 whitespace-pre-line">
+          {note}
+        </p>
+      )}
     </article>
   );
 }

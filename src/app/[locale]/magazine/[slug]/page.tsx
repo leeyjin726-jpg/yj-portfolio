@@ -99,6 +99,7 @@ async function MagazineDetailContent({
           seriesLabel={item.seriesLabel}
           publishedAt={item.publishedAt}
           scenes={item.scenes}
+          note={item.note}
           backLabel={t("back")}
         />
         <RelatedArticles locale={locale} currentSlug={slug} />

@@ -171,7 +171,8 @@ export const magazineBySlugQuery = groq`
     scenes[]{
       ...,
       image{ alt, caption, asset->{ url, metadata{ dimensions } } }
-    }
+    },
+    note
   }
 `;
 
