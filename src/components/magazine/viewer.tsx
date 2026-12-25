@@ -1,4 +1,5 @@
 import { Link } from "@/i18n/navigation";
+import { ArticleVideo } from "./article-video";
 import { SceneImage, type SceneImageData } from "./scene-image";
 
 type Scene = {
@@ -13,6 +14,7 @@ type Props = {
   seriesLabel: string;
   publishedAt?: string;
   scenes: Scene[];
+  videoUrl?: string | null;
   note?: string | null;
   backLabel: string;
 };
@@ -25,7 +27,7 @@ function formatDate(iso?: string) {
   return `${month}. ${year}`;
 }
 
-export function MagazineViewer({ seriesLabel, publishedAt, scenes, note, backLabel }: Props) {
+export function MagazineViewer({ seriesLabel, publishedAt, scenes, videoUrl, note, backLabel }: Props) {
   const [hero, ...rest] = scenes;
   const dateLabel = formatDate(publishedAt);
 
@@ -63,6 +65,8 @@ export function MagazineViewer({ seriesLabel, publishedAt, scenes, note, backLab
           <SceneImage image={hero.image} />
         </div>
       )}
+
+      <ArticleVideo url={videoUrl} title={hero?.title ?? seriesLabel} />
 
       <div className="divider-marker mb-16">
         <span className="line" />

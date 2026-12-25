@@ -169,6 +169,13 @@ export const magazine = defineType({
       validation: (R) => R.min(1),
     }),
     defineField({
+      name: "videoUrl",
+      title: "YouTube URL",
+      type: "url",
+      group: "basic",
+      description: "유튜브 영상 주소 · 도입부 아래에 재생 화면으로 노출 · 선택",
+    }),
+    defineField({
       name: "note",
       title: "Note (글 끝 안내)",
       type: "text",

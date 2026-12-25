@@ -172,6 +172,7 @@ export const magazineBySlugQuery = groq`
       ...,
       image{ alt, caption, asset->{ url, metadata{ dimensions } } }
     },
+    videoUrl,
     note
   }
 `;
